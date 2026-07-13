@@ -1,0 +1,146 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import SeriesHero from '~/components/widgets/SeriesHero.astro';
+import ContentCarousel from '~/components/widgets/ContentCarousel.astro';
+import rawToReadyThumbnail from '~/assets/images/raw-to-ready-thumbnail-1.webp';
+
+const metadata = {
+  title: 'From Raw to Ready: How Stuff is Made — ALL4KiDS',
+  description: "Bright 3D adventures for kids ages 3-12 discovering how everyday objects are made, from raw materials to finished treasures.",
+};
+
+const heroSlides = [rawToReadyThumbnail.src];
+
+const episodes = [
+  {
+    id: 'rtr1',
+    title: 'How Crayons Are Made',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made/crayons',
+    ageRange: '3-7',
+  },
+  {
+    id: 'rtr2',
+    title: 'How Notebooks Are Made',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made/notebooks',
+    ageRange: '3-7',
+  },
+  {
+    id: 'rtr3',
+    title: 'How Sneakers Are Made',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made/sneakers',
+    ageRange: '5-10',
+  },
+  {
+    id: 'rtr4',
+    title: 'How Toys Come to Life',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made/toys',
+    ageRange: '4-9',
+  },
+  {
+    id: 'rtr5',
+    title: 'How Books Are Printed',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made/books',
+    ageRange: '5-10',
+  },
+  {
+    id: 'rtr6',
+    title: 'How Bicycles Are Built',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made/bicycles',
+    ageRange: '6-12',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero Section -->
+  <SeriesHero
+    badge="Series"
+    title="From Raw to Ready: How Stuff is Made"
+    summary="🏭 Bright 3D adventures for kids to discover how everyday treasures—like crayons and notebooks—transform from raw materials into the things they use every day!"
+    slides={heroSlides}
+    ageRange="3-12"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Watch First Episode',
+        href: '/series/how-stuff-is-made/crayons',
+      },
+      {
+        text: 'All Series',
+        href: '/series',
+      },
+    ]}
+  />
+
+  <!-- Series Info -->
+  <section class="py-12 bg-white dark:bg-gray-1">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-1 dark:text-gray-6 mb-6">
+          About From Raw to Ready
+        </h2>
+        <p class="text-lg text-gray-3 dark:text-gray-5 mb-4">
+          <strong>From Raw to Ready: How Stuff is Made</strong> is All4Kids' fun, uplifting educational series
+          that takes kids ages 3–12 on bright 3D adventures to discover how everyday objects around them—starting
+          with simple things like crayons and paper notebooks and growing into more complex wonders—transform from
+          raw materials into the finished treasures they use every day.
+        </p>
+        <p class="text-lg text-gray-3 dark:text-gray-5 mb-4">
+          Each episode blends a quick "how it was invented" origin story with a satisfying modern factory journey:
+          raw start → clear steps → cool fact → quality check → "in your hands." It's a formula that sparks
+          curiosity, creativity, STEM thinking, and kindness while showing young viewers that they too can help
+          build a brighter America—one joyful creation at a time!
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <div class="text-center p-6 bg-brand-coral/10 dark:bg-brand-coral/20 rounded-xl">
+            <div class="text-4xl mb-2">🏭</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Raw to Ready</h3>
+            <p class="text-gray-3 dark:text-gray-5">Follow the journey from raw materials to finished product</p>
+          </div>
+          <div class="text-center p-6 bg-brand-yellow/10 dark:bg-brand-yellow/20 rounded-xl">
+            <div class="text-4xl mb-2">💡</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Origin Stories</h3>
+            <p class="text-gray-3 dark:text-gray-5">Discover the fun "how it was invented" history behind it all</p>
+          </div>
+          <div class="text-center p-6 bg-brand-purple/10 dark:bg-brand-purple/20 rounded-xl">
+            <div class="text-4xl mb-2">👨‍👩‍👧‍👦</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Family-Friendly</h3>
+            <p class="text-gray-3 dark:text-gray-5">Perfect for ages 3-12, with parent resources</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Episodes -->
+  <ContentCarousel
+    title="All Episodes"
+    items={episodes}
+  />
+
+  <!-- Learning Resources -->
+  <section class="py-12 bg-gray-7 dark:bg-gray-2">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-1 dark:text-gray-6 mb-4">
+          Parent Resources
+        </h2>
+        <p class="text-lg text-gray-3 dark:text-gray-5 mb-8">
+          Enhance your child's learning with discussion guides, activity sheets, and more!
+        </p>
+        <a
+          href="/parents/resources"
+          class="inline-block px-8 py-3 bg-brand-blue hover:bg-brand-blue-dark text-white font-semibold rounded-lg transition-colors"
+        >
+          Download Resources
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

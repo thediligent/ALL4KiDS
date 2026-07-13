@@ -1,0 +1,140 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import SeriesHero from '~/components/widgets/SeriesHero.astro';
+import ContentCarousel from '~/components/widgets/ContentCarousel.astro';
+import lumiLabsThumbnail from '~/assets/images/lumi-labs-thumbnail.webp';
+import lumiLabsThumbnail2 from '~/assets/images/lumi-labs-thumbnail2.webp';
+
+const metadata = {
+  title: "Lumi's Lab Series — ALL4KiDS",
+  description: "Join Lumi for hands-on STEM adventures! Fun science, tech, and robotics experiments for kids ages 7-12.",
+};
+
+const heroSlides = [lumiLabsThumbnail.src, lumiLabsThumbnail2.src];
+
+const episodes = [
+  {
+    id: 'lumi1',
+    title: 'Clean Energy: Solar Power',
+    image: lumiLabsThumbnail.src,
+    link: '/series/lumis-lab/solar-power',
+    ageRange: '8-12',
+  },
+  {
+    id: 'lumi2',
+    title: 'How Computers Work',
+    image: lumiLabsThumbnail2.src,
+    link: '/series/lumis-lab/computers',
+    ageRange: '9-12',
+  },
+  {
+    id: 'lumi3',
+    title: 'Space Exploration',
+    image: lumiLabsThumbnail.src,
+    link: '/series/lumis-lab/space',
+    ageRange: '7-12',
+  },
+  {
+    id: 'lumi4',
+    title: 'Robotics for Beginners',
+    image: lumiLabsThumbnail2.src,
+    link: '/series/lumis-lab/robotics',
+    ageRange: '8-12',
+  },
+  {
+    id: 'lumi5',
+    title: 'The Science of Sound',
+    image: lumiLabsThumbnail.src,
+    link: '/series/lumis-lab/sound',
+    ageRange: '7-11',
+  },
+  {
+    id: 'lumi6',
+    title: 'Chemistry in the Kitchen',
+    image: lumiLabsThumbnail2.src,
+    link: '/series/lumis-lab/kitchen-chemistry',
+    ageRange: '8-12',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero Section -->
+  <SeriesHero
+    badge="Series"
+    title="Lumi's Lab"
+    summary="🔬 Join Lumi the robot on hands-on STEM adventures! Real science, real experiments, and real fun for curious young minds."
+    slides={heroSlides}
+    ageRange="7-12"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Watch First Episode',
+        href: '/series/lumis-lab/solar-power',
+      },
+      {
+        text: 'All Series',
+        href: '/series',
+      },
+    ]}
+  />
+
+  <!-- Series Info -->
+  <section class="py-12 bg-white dark:bg-gray-1">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-1 dark:text-gray-6 mb-6">
+          About Lumi's Lab
+        </h2>
+        <p class="text-lg text-gray-3 dark:text-gray-5 mb-4">
+          <strong>Lumi's Lab</strong> follows Lumi, a friendly and endlessly curious robot, as she guides kids
+          through exciting STEM experiments and discoveries. From clean energy to robotics, space to sound,
+          every episode turns big science ideas into simple, hands-on fun that sparks a lifelong love of learning.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <div class="text-center p-6 bg-brand-green/10 dark:bg-brand-green/20 rounded-xl">
+            <div class="text-4xl mb-2">🔬</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Hands-On STEM</h3>
+            <p class="text-gray-3 dark:text-gray-5">Real experiments kids can try at home</p>
+          </div>
+          <div class="text-center p-6 bg-brand-blue/10 dark:bg-brand-blue/20 rounded-xl">
+            <div class="text-4xl mb-2">🤖</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Curious & Fun</h3>
+            <p class="text-gray-3 dark:text-gray-5">Lumi makes big science ideas simple and exciting</p>
+          </div>
+          <div class="text-center p-6 bg-brand-purple/10 dark:bg-brand-purple/20 rounded-xl">
+            <div class="text-4xl mb-2">👨‍👩‍👧‍👦</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Family-Friendly</h3>
+            <p class="text-gray-3 dark:text-gray-5">Perfect for ages 7-12, with parent resources</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Episodes -->
+  <ContentCarousel
+    title="All Episodes"
+    items={episodes}
+  />
+
+  <!-- Learning Resources -->
+  <section class="py-12 bg-gray-7 dark:bg-gray-2">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-1 dark:text-gray-6 mb-4">
+          Parent Resources
+        </h2>
+        <p class="text-lg text-gray-3 dark:text-gray-5 mb-8">
+          Enhance your child's learning with discussion guides, activity sheets, and more!
+        </p>
+        <a
+          href="/parents/resources"
+          class="inline-block px-8 py-3 bg-brand-blue hover:bg-brand-blue-dark text-white font-semibold rounded-lg transition-colors"
+        >
+          Download Resources
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

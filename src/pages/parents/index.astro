@@ -1,0 +1,127 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import ParentGate from '~/components/widgets/ParentGate.astro';
+
+const metadata = {
+  title: 'Parent Hub — ALL4KiDS',
+  description: 'Resources, guides, and support for parents. Join the ALL4KiDS community!',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero>
+    <Fragment slot="title">
+      Welcome, <span class="text-brand-blue dark:text-brand-yellow font-heading">Parents!</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      <span class="text-xl md:text-2xl">
+        👨‍👩‍👧‍👦 Your partner in raising bright, kind, curious kids
+      </span>
+    </Fragment>
+  </Hero>
+
+  <section class="py-12 bg-white dark:bg-gray-1">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <h2 class="text-3xl font-heading font-bold mb-6">Welcome to the Parent Hub</h2>
+      
+      <p class="text-lg text-gray-3 dark:text-gray-5 mb-6">
+        Thank you for trusting ALL4KiDS with your family's entertainment and education! We're committed to 
+        providing safe, positive, age-appropriate content that promotes kindness, learning, and American values.
+      </p>
+
+      <!-- Key Features -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-12">
+        <div class="p-6 bg-brand-blue/10 dark:bg-brand-blue/20 rounded-xl">
+          <h3 class="text-xl font-heading font-bold mb-3 flex items-center">
+            <span class="text-2xl mr-3">🛡️</span>
+            COPPA Compliant
+          </h3>
+          <p class="text-gray-3 dark:text-gray-5">
+            We take children's privacy seriously. No data collection without your consent, no behavioral tracking.
+          </p>
+        </div>
+
+        <div class="p-6 bg-brand-yellow/10 dark:bg-brand-yellow/20 rounded-xl">
+          <h3 class="text-xl font-heading font-bold mb-3 flex items-center">
+            <span class="text-2xl mr-3">🎓</span>
+            Educational Content
+          </h3>
+          <p class="text-gray-3 dark:text-gray-5">
+            Every video is designed to educate while entertaining, with age-appropriate learning objectives.
+          </p>
+        </div>
+
+        <div class="p-6 bg-brand-purple/10 dark:bg-brand-purple/20 rounded-xl">
+          <h3 class="text-xl font-heading font-bold mb-3 flex items-center">
+            <span class="text-2xl mr-3">❤️</span>
+            Values-Driven
+          </h3>
+          <p class="text-gray-3 dark:text-gray-5">
+            Content promoting kindness, respect, responsibility, and positive character development.
+          </p>
+        </div>
+
+        <div class="p-6 bg-brand-green/10 dark:bg-brand-green/20 rounded-xl">
+          <h3 class="text-xl font-heading font-bold mb-3 flex items-center">
+            <span class="text-2xl mr-3">📚</span>
+            Free Resources
+          </h3>
+          <p class="text-gray-3 dark:text-gray-5">
+            Printable activities, discussion guides, and learning materials to extend the fun at home.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="bg-gray-7 dark:bg-gray-2 rounded-2xl p-8 my-12">
+        <h3 class="text-2xl font-heading font-bold mb-6">Quick Links for Parents</h3>
+        <div class="space-y-3">
+          <a href="/parents/resources" class="block p-4 bg-white dark:bg-gray-1 rounded-lg hover:shadow-lg transition-shadow">
+            <span class="font-semibold text-brand-blue">📥 Download Resources</span>
+            <p class="text-sm text-gray-3 dark:text-gray-5 mt-1">Activity sheets, coloring pages, and discussion guides</p>
+          </a>
+          <a href="/privacy" class="block p-4 bg-white dark:bg-gray-1 rounded-lg hover:shadow-lg transition-shadow">
+            <span class="font-semibold text-brand-blue">🔒 Privacy Policy</span>
+            <p class="text-sm text-gray-3 dark:text-gray-5 mt-1">Learn about our COPPA-compliant privacy practices</p>
+          </a>
+          <a href="/blog" class="block p-4 bg-white dark:bg-gray-1 rounded-lg hover:shadow-lg transition-shadow">
+            <span class="font-semibold text-brand-blue">📝 Parent Blog</span>
+            <p class="text-sm text-gray-3 dark:text-gray-5 mt-1">Tips, advice, and insights for raising great kids</p>
+          </a>
+          <a href="/contact" class="block p-4 bg-white dark:bg-gray-1 rounded-lg hover:shadow-lg transition-shadow">
+            <span class="font-semibold text-brand-blue">💬 Contact Us</span>
+            <p class="text-sm text-gray-3 dark:text-gray-5 mt-1">Questions? We're here to help!</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Newsletter Signup -->
+      <div id="newsletter" class="bg-gradient-to-r from-brand-blue to-brand-purple rounded-2xl p-8 text-white text-center">
+        <h3 class="text-2xl font-heading font-bold mb-4">Join the ALL4KiDS Community!</h3>
+        <p class="mb-6">Get weekly updates, exclusive resources, and early access to new content.</p>
+        <button 
+          id="newsletterBtn"
+          class="px-8 py-3 bg-white text-brand-blue font-semibold rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          Sign Up for Newsletter
+        </button>
+        <p class="text-sm mt-4 text-white/80">
+          Parent verification required • We never share your email
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parent Gate for Newsletter (hidden by default) -->
+  <div id="parentGateContainer" style="display: none;">
+    <ParentGate message="Please verify you're a parent or guardian to sign up for our newsletter." />
+  </div>
+</Layout>
+
+<script>
+  document.getElementById('newsletterBtn')?.addEventListener('click', () => {
+    document.getElementById('parentGateContainer')!.style.display = 'block';
+  });
+</script>

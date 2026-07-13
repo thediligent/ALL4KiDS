@@ -1,0 +1,310 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ContentCarousel from '~/components/widgets/ContentCarousel.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import thumbnailPlaceholder from '~/assets/images/thumbnail-placeholder.webp';
+import lumiLabsThumbnail from '~/assets/images/lumi-labs-thumbnail.webp';
+import lumiLabsThumbnail2 from '~/assets/images/lumi-labs-thumbnail2.webp';
+import rawToReadyThumbnail from '~/assets/images/raw-to-ready-thumbnail-1.webp';
+
+const metadata = {
+  title: 'ALL4KiDS — Building Brighter Kids for the Future of America',
+  description: 'Positive, values-driven content promoting kindness, learning, curiosity, responsibility, STEM, creativity, and American values for kids ages 3–12.',
+  ignoreTitleTemplate: true,
+};
+
+// Placeholder content data - will be replaced with real content
+const featuredContent = [
+  {
+    id: '1',
+    title: 'Building America: The Story of Lincoln',
+    image: thumbnailPlaceholder.src,
+    link: '/series/building-america',
+    ageRange: '7-12',
+    category: 'Building America',
+  },
+  {
+    id: '2',
+    title: "Lumi's Lab: Clean Energy Heroes",
+    image: lumiLabsThumbnail.src,
+    link: '/series/lumis-lab',
+    ageRange: '8-12',
+    category: "Lumi's Lab",
+  },
+  {
+    id: '3',
+    title: 'From Raw to Ready: How Crayons Are Made',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made',
+    ageRange: '3-7',
+    category: 'How Stuff is Made',
+  },
+  {
+    id: '4',
+    title: 'Songs & Rhymes: ABC Rock',
+    image: thumbnailPlaceholder.src,
+    link: '/watch',
+    ageRange: '3-6',
+    category: 'Music',
+  },
+];
+
+const buildingAmericaSeries = [
+  {
+    id: 'ba1',
+    title: 'The Story of Abraham Lincoln',
+    image: thumbnailPlaceholder.src,
+    link: '/series/building-america',
+    ageRange: '7-12',
+  },
+  {
+    id: 'ba2',
+    title: 'George Washington: First President',
+    image: thumbnailPlaceholder.src,
+    link: '/series/building-america',
+    ageRange: '7-12',
+  },
+  {
+    id: 'ba3',
+    title: 'The Declaration of Independence',
+    image: thumbnailPlaceholder.src,
+    link: '/series/building-america',
+    ageRange: '8-12',
+  },
+  {
+    id: 'ba4',
+    title: 'The Constitution for Kids',
+    image: thumbnailPlaceholder.src,
+    link: '/series/building-america',
+    ageRange: '8-12',
+  },
+];
+
+const lumisLab = [
+  {
+    id: 'stem1',
+    title: 'Clean Energy: Solar Power',
+    image: lumiLabsThumbnail.src,
+    link: '/series/lumis-lab',
+    ageRange: '8-12',
+  },
+  {
+    id: 'stem2',
+    title: 'How Computers Work',
+    image: lumiLabsThumbnail2.src,
+    link: '/series/lumis-lab',
+    ageRange: '9-12',
+  },
+  {
+    id: 'stem3',
+    title: 'Space Exploration',
+    image: lumiLabsThumbnail.src,
+    link: '/series/lumis-lab',
+    ageRange: '7-12',
+  },
+  {
+    id: 'stem4',
+    title: 'Robotics for Beginners',
+    image: lumiLabsThumbnail2.src,
+    link: '/series/lumis-lab',
+    ageRange: '8-12',
+  },
+];
+
+const howStuffIsMade = [
+  {
+    id: 'rtr1',
+    title: 'How Crayons Are Made',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made',
+    ageRange: '3-7',
+  },
+  {
+    id: 'rtr2',
+    title: 'How Notebooks Are Made',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made',
+    ageRange: '3-7',
+  },
+  {
+    id: 'rtr3',
+    title: 'How Sneakers Are Made',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made',
+    ageRange: '5-10',
+  },
+  {
+    id: 'rtr4',
+    title: 'How Toys Come to Life',
+    image: rawToReadyThumbnail.src,
+    link: '/series/how-stuff-is-made',
+    ageRange: '4-9',
+  },
+];
+
+const gamesContent = [
+  {
+    id: 'game1',
+    title: 'Math Challenge',
+    image: thumbnailPlaceholder.src,
+    link: '/play',
+    ageRange: '6-10',
+  },
+  {
+    id: 'game2',
+    title: 'Word Puzzle Adventure',
+    image: thumbnailPlaceholder.src,
+    link: '/play',
+    ageRange: '7-11',
+  },
+  {
+    id: 'game3',
+    title: 'Memory Match',
+    image: thumbnailPlaceholder.src,
+    link: '/play',
+    ageRange: '4-8',
+  },
+  {
+    id: 'game4',
+    title: 'Creative Coloring',
+    image: thumbnailPlaceholder.src,
+    link: '/play',
+    ageRange: '3-7',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero Section -->
+  <Hero
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Watch Now',
+        href: '/watch',
+      },
+      {
+        text: 'Explore Series',
+        href: '/series',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-white dark:bg-gray-1"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-blue/30 via-brand-purple/30 to-brand-coral/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-white dark:from-gray-1 via-transparent to-transparent"></div>
+    </Fragment>
+
+    <Fragment slot="title">
+      Welcome to <span class="text-brand-blue dark:text-brand-yellow font-heading">ALL4KiDS</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      <span class="text-xl md:text-2xl text-gray-1 dark:text-gray-6 font-semibold">
+        Building brighter kids for the future of America! 🚀
+      </span>
+      <br />
+      <span class="text-lg md:text-xl mt-2 block text-gray-3 dark:text-gray-5">
+        Positive, fun content promoting kindness, learning, curiosity, and creativity for ages 3–12.
+      </span>
+    </Fragment>
+  </Hero>
+
+  <!-- Age Filter Chips -->
+  <div class="bg-white dark:bg-gray-1 bg-gradient-to-r from-brand-purple/30 via-brand-blue/30 to-brand-purple/30 py-5">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-wrap gap-2 justify-center">
+        <button class="px-4 py-2 rounded-full bg-brand-blue text-white font-semibold hover:bg-brand-blue-dark transition-colors shadow-md">
+          All Ages
+        </button>
+        <button class="px-4 py-2 rounded-full bg-white/90 dark:bg-gray-2 text-gray-1 dark:text-gray-6 font-semibold hover:bg-brand-yellow hover:text-gray-1 transition-colors shadow-md">
+          Ages 3-6
+        </button>
+        <button class="px-4 py-2 rounded-full bg-white/90 dark:bg-gray-2 text-gray-1 dark:text-gray-6 font-semibold hover:bg-brand-yellow hover:text-gray-1 transition-colors shadow-md">
+          Ages 7-9
+        </button>
+        <button class="px-4 py-2 rounded-full bg-white/90 dark:bg-gray-2 text-gray-1 dark:text-gray-6 font-semibold hover:bg-brand-yellow hover:text-gray-1 transition-colors shadow-md">
+          Ages 10-12
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Carousels -->
+  <ContentCarousel
+    title="✨ Featured This Week"
+    items={featuredContent}
+    viewAllLink="/watch"
+    variant="blue"
+  />
+
+  <ContentCarousel
+    title="🇺🇸 Building America"
+    items={buildingAmericaSeries}
+    viewAllLink="/series/building-america"
+    variant="light"
+  />
+
+  <ContentCarousel
+    title="🏭 From Raw to Ready: How Stuff is Made"
+    items={howStuffIsMade}
+    viewAllLink="/series/how-stuff-is-made"
+    variant="coral"
+  />
+
+  <ContentCarousel
+    title="🔬 Lumi's Lab"
+    items={lumisLab}
+    viewAllLink="/series/lumis-lab"
+    variant="green"
+  />
+
+  <ContentCarousel
+    title="🎮 Games to Play"
+    items={gamesContent}
+    viewAllLink="/play"
+    variant="sunny"
+  />
+
+  <!-- Values Mission Strip -->
+  <section class="relative bg-white dark:bg-gray-1 bg-gradient-to-r from-brand-blue/30 via-brand-purple/30 to-brand-blue/30 py-12 md:py-16">
+    <div class="container mx-auto px-4 text-center text-gray-1 dark:text-gray-6">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">
+        Our Mission
+      </h2>
+      <p class="text-lg md:text-xl max-w-3xl mx-auto mb-6 text-gray-3 dark:text-gray-5">
+        At ALL4KiDS, we create positive, values-driven content that promotes kindness, learning, 
+        curiosity, responsibility, STEM, creativity, and American values.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 text-sm md:text-base font-semibold">
+        <span class="px-4 py-2 bg-brand-blue/15 dark:bg-white/10 rounded-full">❤️ Kindness</span>
+        <span class="px-4 py-2 bg-brand-blue/15 dark:bg-white/10 rounded-full">🧠 Learning</span>
+        <span class="px-4 py-2 bg-brand-blue/15 dark:bg-white/10 rounded-full">🔬 STEM</span>
+        <span class="px-4 py-2 bg-brand-blue/15 dark:bg-white/10 rounded-full">🎨 Creativity</span>
+        <span class="px-4 py-2 bg-brand-blue/15 dark:bg-white/10 rounded-full">🇺🇸 American Values</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parent CTA -->
+  <CallToAction
+    title="Parents, Join the ALL4KiDS Community!"
+    subtitle="Get weekly updates, printable activities, and exclusive resources for your family."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Parent Hub',
+        href: '/parents',
+      },
+      {
+        text: 'Resources',
+        href: '/parents/resources',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-brand-yellow/10 dark:bg-brand-yellow/5"></div>
+    </Fragment>
+  </CallToAction>
+</Layout>

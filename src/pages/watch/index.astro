@@ -1,0 +1,87 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import ContentCarousel from '~/components/widgets/ContentCarousel.astro';
+
+import artEvolves from '~/assets/images/art-evolves.png';
+import cloneOps from '~/assets/images/cloneops.webp';
+import neofuturo from '~/assets/images/neofuturo.webp';
+import geisha from '~/assets/images/geisha.webp';
+import voltage from '~/assets/images/voltage.webp';
+import artofthediligent from '~/assets/images/artofthediligent.webp';
+import culture from '~/assets/images/culture.webp';
+import fashion from '~/assets/images/fashion.webp';
+import music from '~/assets/images/music.webp';
+import architecture from '~/assets/images/architecture.webp';
+import books from '~/assets/images/books.webp';
+import art from '~/assets/images/art.webp';
+
+const metadata = {
+  title: 'Watch — ALL4KiDS',
+  description: 'Watch all ALL4KiDS videos! Educational, fun content for kids ages 3-12.',
+};
+
+const newForYou = [
+  { id: '1', title: 'Art Evolves', image: artEvolves.src, link: '/watch', ageRange: '5-10' },
+  { id: '2', title: 'Clone Ops', image: cloneOps.src, link: '/watch', ageRange: '6-12' },
+  { id: '3', title: 'Neofuturo', image: neofuturo.src, link: '/watch', ageRange: '7-12' },
+  { id: '4', title: 'Geisha Tales', image: geisha.src, link: '/watch', ageRange: '5-9' },
+  { id: '5', title: 'Voltage', image: voltage.src, link: '/watch', ageRange: '6-11' },
+];
+
+const buildingAmerica = [
+  { id: '6', title: 'Art of the Diligent', image: artofthediligent.src, link: '/watch', ageRange: '6-12' },
+  { id: '7', title: 'Culture Corner', image: culture.src, link: '/watch', ageRange: '5-10' },
+  { id: '8', title: 'Architecture Adventures', image: architecture.src, link: '/watch', ageRange: '7-12' },
+  { id: '9', title: 'Storybook Journals', image: books.src, link: '/watch', ageRange: '3-8' },
+];
+
+const howStuffIsMade = [
+  { id: '10', title: 'Fashion Friends', image: fashion.src, link: '/watch', ageRange: '4-9' },
+  { id: '11', title: 'Music Makers', image: music.src, link: '/watch', ageRange: '3-8' },
+  { id: '12', title: 'Art Class Heroes', image: art.src, link: '/watch', ageRange: '5-10' },
+  { id: '13', title: 'Neofuturo Squad', image: neofuturo.src, link: '/watch', ageRange: '6-12' },
+];
+---
+
+<Layout metadata={metadata}>
+  <Hero>
+    <Fragment slot="title">
+      Watch <span class="text-brand-blue dark:text-brand-yellow font-heading">ALL4KiDS</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      <span class="text-xl md:text-2xl">
+        🎬 All your favorite shows in one place!
+      </span>
+    </Fragment>
+  </Hero>
+
+  <section class="py-8 bg-white dark:bg-gray-1">
+    <div class="container mx-auto px-4">
+      <!-- Filter Options -->
+      <div class="flex flex-wrap gap-3 justify-center mb-4">
+        <button class="px-6 py-2 rounded-full bg-brand-blue text-white font-semibold">
+          All Videos
+        </button>
+        <button class="px-6 py-2 rounded-full bg-gray-6 dark:bg-gray-3 text-gray-1 dark:text-gray-6 font-semibold hover:bg-brand-yellow hover:text-gray-1 transition-colors">
+          Building America
+        </button>
+        <button class="px-6 py-2 rounded-full bg-gray-6 dark:bg-gray-3 text-gray-1 dark:text-gray-6 font-semibold hover:bg-brand-yellow hover:text-gray-1 transition-colors">
+          From Raw to Ready: How Stuff is Made
+        </button>
+        <button class="px-6 py-2 rounded-full bg-gray-6 dark:bg-gray-3 text-gray-1 dark:text-gray-6 font-semibold hover:bg-brand-yellow hover:text-gray-1 transition-colors">
+          Lumi's Lab
+        </button>
+        <button class="px-6 py-2 rounded-full bg-gray-6 dark:bg-gray-3 text-gray-1 dark:text-gray-6 font-semibold hover:bg-brand-yellow hover:text-gray-1 transition-colors">
+          Songs & Rhymes
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <ContentCarousel title="🆕 New For You" items={newForYou} viewAllLink="/watch" />
+  <ContentCarousel title="🇺🇸 Building America" items={buildingAmerica} viewAllLink="/watch" />
+  <ContentCarousel title="🏭 From Raw to Ready: How Stuff is Made" items={howStuffIsMade} viewAllLink="/watch" />
+</Layout>
+

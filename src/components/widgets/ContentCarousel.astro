@@ -1,0 +1,134 @@
+---
+/**
+ * ContentCarousel Component
+ * Netflix/DisneyNOW-style horizontal scrolling content row for ALL4KiDS
+ */
+import thumbnailPlaceholder from '~/assets/images/thumbnail-placeholder.webp';
+
+interface Props {
+  title: string;
+  items: Array<{
+    id: string;
+    title: string;
+    image: string;
+    link: string;
+    ageRange?: string;
+    category?: string;
+  }>;
+  viewAllLink?: string;
+  variant?: 'light' | 'blue' | 'purple' | 'coral' | 'green' | 'sunny';
+}
+
+const { title, items, viewAllLink, variant = 'light' } = Astro.props;
+
+const variants = {
+  light: {
+    section: 'bg-white dark:bg-gray-1',
+    heading: 'text-gray-1 dark:text-gray-6',
+    link: 'text-brand-blue hover:text-brand-blue-light',
+    card: 'bg-gray-6 dark:bg-gray-2',
+  },
+  blue: {
+    section: 'bg-white dark:bg-gray-1 bg-gradient-to-br from-brand-blue/30 via-brand-blue-dark/30 to-brand-purple/30',
+    heading: 'text-gray-1 dark:text-gray-6',
+    link: 'text-brand-blue-dark dark:text-brand-yellow hover:text-brand-blue',
+    card: 'bg-white/70 dark:bg-gray-2/70',
+  },
+  purple: {
+    section: 'bg-white dark:bg-gray-1 bg-gradient-to-br from-brand-purple/30 via-fuchsia-600/20 to-brand-blue-dark/30',
+    heading: 'text-gray-1 dark:text-gray-6',
+    link: 'text-brand-purple dark:text-brand-yellow hover:text-brand-blue',
+    card: 'bg-white/70 dark:bg-gray-2/70',
+  },
+  coral: {
+    section: 'bg-white dark:bg-gray-1 bg-gradient-to-br from-brand-coral/30 via-brand-yellow/30 to-brand-coral-dark/30',
+    heading: 'text-gray-1 dark:text-gray-6',
+    link: 'text-brand-coral-dark dark:text-brand-yellow hover:text-brand-coral',
+    card: 'bg-white/70 dark:bg-gray-2/70',
+  },
+  green: {
+    section: 'bg-white dark:bg-gray-1 bg-gradient-to-br from-brand-green/30 via-teal-500/20 to-brand-blue/30',
+    heading: 'text-gray-1 dark:text-gray-6',
+    link: 'text-brand-green-dark dark:text-brand-yellow hover:text-brand-green',
+    card: 'bg-white/70 dark:bg-gray-2/70',
+  },
+  sunny: {
+    section: 'bg-white dark:bg-gray-1 bg-gradient-to-br from-brand-yellow/30 via-brand-coral/30 to-brand-purple/30',
+    heading: 'text-gray-1 dark:text-gray-6',
+    link: 'text-brand-purple dark:text-brand-yellow hover:text-brand-coral',
+    card: 'bg-white/70 dark:bg-gray-2/70',
+  },
+};
+
+const v = variants[variant];
+---
+
+<section class={`content-carousel py-8 md:py-10 ${v.section}`}>
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class={`text-2xl md:text-3xl font-heading font-bold ${v.heading}`}>
+        {title}
+      </h2>
+      {viewAllLink && (
+        <a
+          href={viewAllLink}
+          class={`font-semibold transition-colors ${v.link}`}
+        >
+          View All →
+        </a>
+      )}
+    </div>
+    
+    <div class="relative">
+      <div class="carousel-container overflow-x-auto scrollbar-hide -mx-2">
+        <div class="flex gap-5 px-2 pb-2">
+          {items.map((item) => (
+            <a
+              href={item.link}
+              class="carousel-item flex-shrink-0 w-[85%] sm:w-[46%] lg:w-[31%] group"
+            >
+              <div class={`relative rounded-xl overflow-hidden aspect-video shadow-lg transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl ${v.card}`}>
+                <img
+                  src={item.image || thumbnailPlaceholder.src}
+                  alt={item.title}
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                {/* Lower-third overlay */}
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-1/90 to-transparent p-5">
+                  <h3 class="text-white font-heading font-bold text-xl md:text-2xl line-clamp-2">
+                    {item.title}
+                  </h3>
+                  {item.ageRange && (
+                    <span class="inline-block mt-2 px-3 py-1 bg-brand-yellow text-gray-1 text-sm font-semibold rounded">
+                      Ages {item.ageRange}
+                    </span>
+                  )}
+                </div>
+                
+                {/* ALL4KiDS Flat White Outlined "4" Logo Badge */}
+                <div class="absolute top-3 right-3 w-10 h-10 bg-white rounded-full border-2 border-brand-blue flex items-center justify-center shadow-md">
+                  <span class="text-brand-blue font-heading font-black text-lg leading-none">4</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .carousel-container {
+    scroll-behavior: smooth;
+  }
+</style>

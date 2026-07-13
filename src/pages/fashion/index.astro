@@ -1,0 +1,29 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getCollection } from 'astro:content';
+import { cleanSlug, getPermalink } from '~/utils/permalinks';
+
+const articles = await getCollection('articles', ({ data }) => {
+  return data.category === 'Fashion';
+});
+---
+
+<Layout title="Fashion | Art Evolves">
+  <section class="py-16">
+    <h1 class="text-4xl font-bold mb-8">Fashion</h1>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {articles.map((article) => (
+        <a href={getPermalink(`${cleanSlug(article.data.category)}/${cleanSlug(article.data.title)}`)} class="block">
+          <img src={article.data.image} alt={article.data.title} class="w-full h-48 object-cover rounded" />
+          <h2 class="text-xl font-semibold mt-4">{article.data.title}</h2>
+          <p class="text-gray-600">{article.data.excerpt}</p>
+        </a>
+      ))}
+    </div>
+    <div class="md:col-span-1">
+      <div class="bg-gray-200 p-4 rounded h-64 flex items-center justify-center">
+        <p>AdSense/Ad Spot Placeholder</p>
+      </div>
+    </div>
+  </section>
+</Layout>

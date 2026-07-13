@@ -1,0 +1,141 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import SeriesHero from '~/components/widgets/SeriesHero.astro';
+import ContentCarousel from '~/components/widgets/ContentCarousel.astro';
+import thumbnailPlaceholder from '~/assets/images/thumbnail-placeholder.webp';
+import architecture from '~/assets/images/architecture.webp';
+import books from '~/assets/images/books.webp';
+
+const metadata = {
+  title: 'Building America Series — ALL4KiDS',
+  description: 'Learn about the amazing people and events that built America! Educational content for kids ages 7-12.',
+};
+
+const heroSlides = [thumbnailPlaceholder.src, architecture.src, books.src];
+
+const episodes = [
+  {
+    id: 'ep1',
+    title: 'The Story of Abraham Lincoln',
+    image: '/src/assets/images/default.png',
+    link: '/series/building-america/lincoln',
+    ageRange: '7-12',
+  },
+  {
+    id: 'ep2',
+    title: 'George Washington: First President',
+    image: '/src/assets/images/default.png',
+    link: '/series/building-america/washington',
+    ageRange: '7-12',
+  },
+  {
+    id: 'ep3',
+    title: 'The Declaration of Independence',
+    image: '/src/assets/images/default.png',
+    link: '/series/building-america/declaration',
+    ageRange: '8-12',
+  },
+  {
+    id: 'ep4',
+    title: 'The Constitution for Kids',
+    image: '/src/assets/images/default.png',
+    link: '/series/building-america/constitution',
+    ageRange: '8-12',
+  },
+  {
+    id: 'ep5',
+    title: 'The American Revolution',
+    image: '/src/assets/images/default.png',
+    link: '/series/building-america/revolution',
+    ageRange: '8-12',
+  },
+  {
+    id: 'ep6',
+    title: 'The Louisiana Purchase',
+    image: '/src/assets/images/default.png',
+    link: '/series/building-america/louisiana',
+    ageRange: '9-12',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero Section -->
+  <SeriesHero
+    badge="Series"
+    title="Building America"
+    summary="🇺🇸 Learn about the amazing people and events that built our great nation! Educational, inspiring stories for kids ages 7–12."
+    slides={heroSlides}
+    ageRange="7-12"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Watch First Episode',
+        href: '/series/building-america/lincoln',
+      },
+      {
+        text: 'All Series',
+        href: '/series',
+      },
+    ]}
+  />
+
+  <!-- Series Info -->
+  <section class="py-12 bg-white dark:bg-gray-1">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-1 dark:text-gray-6 mb-6">
+          About Building America
+        </h2>
+        <p class="text-lg text-gray-3 dark:text-gray-5 mb-4">
+          <strong>Building America</strong> is our flagship educational series that brings American history to life! 
+          Through engaging animations and age-appropriate storytelling, kids learn about the brave men and women, 
+          important events, and fundamental ideas that shaped the United States.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <div class="text-center p-6 bg-brand-blue/10 dark:bg-brand-blue/20 rounded-xl">
+            <div class="text-4xl mb-2">🎓</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Educational</h3>
+            <p class="text-gray-3 dark:text-gray-5">Learn real history in a fun, engaging way</p>
+          </div>
+          <div class="text-center p-6 bg-brand-yellow/10 dark:bg-brand-yellow/20 rounded-xl">
+            <div class="text-4xl mb-2">🇺🇸</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Inspiring</h3>
+            <p class="text-gray-3 dark:text-gray-5">Stories of courage, freedom, and leadership</p>
+          </div>
+          <div class="text-center p-6 bg-brand-purple/10 dark:bg-brand-purple/20 rounded-xl">
+            <div class="text-4xl mb-2">👨‍👩‍👧‍👦</div>
+            <h3 class="font-heading font-bold text-xl mb-2">Family-Friendly</h3>
+            <p class="text-gray-3 dark:text-gray-5">Perfect for ages 7-12, with parent resources</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Episodes -->
+  <ContentCarousel
+    title="All Episodes"
+    items={episodes}
+  />
+
+  <!-- Learning Resources -->
+  <section class="py-12 bg-gray-7 dark:bg-gray-2">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-1 dark:text-gray-6 mb-4">
+          Parent Resources
+        </h2>
+        <p class="text-lg text-gray-3 dark:text-gray-5 mb-8">
+          Enhance your child's learning with discussion guides, activity sheets, and more!
+        </p>
+        <a
+          href="/parents/resources"
+          class="inline-block px-8 py-3 bg-brand-blue hover:bg-brand-blue-dark text-white font-semibold rounded-lg transition-colors"
+        >
+          Download Resources
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

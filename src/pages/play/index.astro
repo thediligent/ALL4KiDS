@@ -1,0 +1,73 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+
+const metadata = {
+  title: 'Play Games — ALL4KiDS',
+  description: 'Fun, educational games for kids! Math challenges, word puzzles, and creative activities.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero>
+    <Fragment slot="title">
+      <span class="text-brand-blue dark:text-brand-yellow font-heading">Play & Learn</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      <span class="text-xl md:text-2xl">
+        🎮 Fun games that make learning exciting!
+      </span>
+    </Fragment>
+  </Hero>
+
+  <section class="py-12 bg-white dark:bg-gray-1">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-heading font-bold mb-4">Games Coming Soon!</h2>
+        <p class="text-lg text-gray-3 dark:text-gray-5">
+          We're building amazing games that combine fun and learning. Stay tuned!
+        </p>
+      </div>
+
+      <!-- Game Categories -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="p-8 bg-gradient-to-br from-brand-blue to-brand-purple rounded-2xl text-white text-center">
+          <div class="text-5xl mb-4">🔢</div>
+          <h3 class="text-2xl font-heading font-bold mb-2">Math Games</h3>
+          <p class="text-white/90">Practice addition, subtraction, and more!</p>
+        </div>
+        
+        <div class="p-8 bg-gradient-to-br from-brand-yellow to-brand-coral rounded-2xl text-white text-center">
+          <div class="text-5xl mb-4">🔤</div>
+          <h3 class="text-2xl font-heading font-bold mb-2">Word Puzzles</h3>
+          <p class="text-white/90">Build vocabulary and spelling skills</p>
+        </div>
+        
+        <div class="p-8 bg-gradient-to-br from-brand-green to-brand-blue rounded-2xl text-white text-center">
+          <div class="text-5xl mb-4">🎨</div>
+          <h3 class="text-2xl font-heading font-bold mb-2">Creative Corner</h3>
+          <p class="text-white/90">Draw, color, and create!</p>
+        </div>
+        
+        <div class="p-8 bg-gradient-to-br from-brand-purple to-brand-coral rounded-2xl text-white text-center">
+          <div class="text-5xl mb-4">🧠</div>
+          <h3 class="text-2xl font-heading font-bold mb-2">Memory Match</h3>
+          <p class="text-white/90">Test your memory skills</p>
+        </div>
+        
+        <div class="p-8 bg-gradient-to-br from-brand-coral to-brand-yellow rounded-2xl text-white text-center">
+          <div class="text-5xl mb-4">🌍</div>
+          <h3 class="text-2xl font-heading font-bold mb-2">Geography Quest</h3>
+          <p class="text-white/90">Explore the world through games</p>
+        </div>
+        
+        <div class="p-8 bg-gradient-to-br from-brand-green to-brand-purple rounded-2xl text-white text-center">
+          <div class="text-5xl mb-4">🔬</div>
+          <h3 class="text-2xl font-heading font-bold mb-2">Science Lab</h3>
+          <p class="text-white/90">Conduct virtual experiments</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

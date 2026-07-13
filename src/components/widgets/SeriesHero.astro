@@ -1,0 +1,129 @@
+---
+/**
+ * SeriesHero Component
+ * Netflix-style series hero with a fading background slideshow,
+ * title + summary overlaid on top. Stacks vertically on mobile.
+ */
+import Button from '~/components/ui/Button.astro';
+import type { CallToAction } from '~/types';
+
+interface Props {
+  badge?: string;
+  title: string;
+  summary: string;
+  slides: string[];
+  actions?: Array<CallToAction>;
+  ageRange?: string;
+  /** How long (seconds) each slide is fully visible before crossfading */
+  holdSeconds?: number;
+  /** How long (seconds) the crossfade transition takes */
+  fadeSeconds?: number;
+}
+
+const {
+  badge = 'SERIES',
+  title,
+  summary,
+  slides,
+  actions = [],
+  ageRange,
+  holdSeconds = 5,
+  fadeSeconds = 1.5,
+} = Astro.props;
+
+const n = Math.max(slides.length, 1);
+const cycle = n * (holdSeconds + fadeSeconds);
+const slicePercent = 100 / n;
+const fadePercent = (fadeSeconds / cycle) * 100;
+const fadeInEnd = fadePercent;
+const holdEnd = slicePercent - fadePercent;
+const fadeOutEnd = slicePercent;
+
+const keyframesCss = `
+@keyframes seriesHeroFade {
+  0% { opacity: 0; }
+  ${fadeInEnd.toFixed(3)}% { opacity: 1; }
+  ${holdEnd.toFixed(3)}% { opacity: 1; }
+  ${fadeOutEnd.toFixed(3)}% { opacity: 0; }
+  100% { opacity: 0; }
+}
+`;
+---
+
+<section class="series-hero relative isolate overflow-hidden bg-gray-1 dark:bg-gray-1">
+  <!-- Slideshow layer: stacked block on mobile, full-bleed absolute on desktop -->
+  <div class="relative h-64 xs:h-72 sm:h-96 md:absolute md:inset-0 md:h-full">
+    {slides.map((src, i) => (
+      <img
+        src={src}
+        alt=""
+        aria-hidden="true"
+        class="hero-slide absolute inset-0 w-full h-full object-cover"
+        style={n > 1 ? `animation-duration: ${cycle}s; animation-delay: -${((i * cycle) / n).toFixed(3)}s;` : 'opacity: 1;'}
+        loading={i === 0 ? 'eager' : 'lazy'}
+      />
+    ))}
+
+    <!-- Desktop-only legibility gradients over the slideshow -->
+    <div class="hidden md:block absolute inset-0 bg-gradient-to-t from-gray-1 via-gray-1/40 to-transparent"></div>
+    <div class="hidden md:block absolute inset-0 bg-gradient-to-r from-gray-1/90 via-gray-1/30 to-transparent"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 container mx-auto px-4 py-6 md:py-24 md:min-h-[520px] flex flex-col justify-end">
+    <div class="max-w-2xl">
+      {badge && (
+        <span class="inline-flex items-center gap-2 text-brand-yellow font-heading font-bold text-sm uppercase tracking-widest mb-3">
+          <span class="w-2 h-2 rounded-full bg-brand-yellow"></span>
+          {badge}
+        </span>
+      )}
+
+      <h1 class="text-3xl sm:text-4xl md:text-6xl font-heading font-black leading-tight mb-4 text-gray-1 dark:text-gray-6 md:text-white">
+        {title}
+      </h1>
+
+      {ageRange && (
+        <span class="inline-block mb-4 px-3 py-1 bg-brand-yellow text-gray-1 text-sm font-semibold rounded">
+          Ages {ageRange}
+        </span>
+      )}
+
+      <p class="text-base sm:text-lg md:text-xl text-gray-3 dark:text-gray-5 md:text-white/90 mb-6">
+        {summary}
+      </p>
+
+      {actions.length > 0 && (
+        <div class="flex flex-col sm:flex-row gap-3">
+          {actions.map((action) => (
+            <Button {...action} class="w-full sm:w-auto" />
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style set:html={keyframesCss} />
+
+<style>
+  .hero-slide {
+    opacity: 0;
+    animation-name: seriesHeroFade;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .hero-slide:first-child {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+    .hero-slide:first-child {
+      opacity: 1 !important;
+    }
+  }
+</style>
