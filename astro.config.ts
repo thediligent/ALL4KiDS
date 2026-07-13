@@ -67,7 +67,12 @@ export default defineConfig({
   ],
 
   image: {
-    domains: ['cdn.pixabay.com', 'art-evolves-content-drop.s3.us-east-1.amazonaws.com'],
+    domains: [
+      'cdn.pixabay.com', 
+      'art-evolves-content-drop.s3.us-east-1.amazonaws.com',
+      'images.unsplash.com',
+      'plus.unsplash.com'
+    ],
   },
 
   markdown: {
